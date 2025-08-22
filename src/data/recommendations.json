@@ -30,6 +30,27 @@
       "tags": ["programming", "architecture", "patterns"],
       "dateRead": "2023-01",
       "review": "Dense but invaluable. Finally understood why certain patterns exist and when to actually use them."
+    },
+    {
+      "id": "book-4",
+      "title": "The Dip",
+      "author": "Seth Godin",
+      "summary": "A short, powerful book about knowing when to quit and when to stick.",
+      "rating": 5,
+      "tags": ["strategy", "decision-making", "career", "short-read"],
+      "dateRead": "2023-09",
+      "review": "Short and profound. The concept of strategic quitting changed how I think about projects and commitments. Sometimes quitting is the smartest move to free up resources for what really matters."
+    },
+    {
+      "id": "book-5",
+      "title": "The Almanack of Naval Ravikant",
+      "author": "Eric Jorgenson",
+      "summary": "A collection of Naval's wisdom on wealth and happiness.",
+      "rating": 5,
+      "tags": ["philosophy", "wealth", "leverage", "wisdom"],
+      "dateRead": "2024-02",
+      "url": "https://www.navalmanack.com/",
+      "review": "Naval's ideas on leverage are game-changing. Code as leverage, media as leverage, capital as leverage - understanding these multipliers is essential for anyone building in the modern world. The section on specific knowledge is gold."
     }
   ],
   "movies": [

@@ -8,7 +8,7 @@ import { ThemeToggle } from '@/components/ui/theme-toggle';
 const navigation = [
 	{ name: 'Timeline', href: '/' },
 	{ name: 'Projects', href: '/projects' },
-	{ name: 'Recommendations', href: '/recs' },
+	{ name: 'Recommendations', href: '/recommendations' },
 	{ name: 'Ideas', href: '/ideas' },
 ];
 

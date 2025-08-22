@@ -1,24 +1,59 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import recommendationsData from '@/data/recommendations.json';
+import { createClient } from '@/lib/supabase/client';
 
-type Category = 'books' | 'movies' | 'apps' | 'music' | 'podcasts';
+type Category = 'book' | 'movie' | 'app' | 'music' | 'podcast';
+
+interface Recommendation {
+  id: string;
+  type: Category;
+  title: string;
+  author_creator: string;
+  summary: string;
+  review_md: string;
+  rating: number;
+  url: string;
+  tags: string[];
+  date_consumed: string;
+}
 
 const categoryIcons: Record<Category, string> = {
-  books: '📚',
-  movies: '🎬',
-  apps: '💻',
+  book: '📚',
+  movie: '🎬',
+  app: '💻',
   music: '🎵',
-  podcasts: '🎙️'
+  podcast: '🎙️'
 };
 
 export default function RecommendationsPage() {
-  const [activeCategory, setActiveCategory] = useState<Category>('books');
+  const [activeCategory, setActiveCategory] = useState<Category>('book');
+  const [recommendations, setRecommendations] = useState<Recommendation[]>([]);
+  const [loading, setLoading] = useState(true);
 
-  const categories = Object.keys(recommendationsData) as Category[];
-  const activeItems = recommendationsData[activeCategory];
+  const supabase = createClient();
+
+  useEffect(() => {
+    async function fetchRecommendations() {
+      const { data, error } = await supabase
+        .from('recommendations')
+        .select('*')
+        .order('created_at', { ascending: false });
+
+      if (error) {
+        console.error('Error fetching recommendations:', error);
+      } else {
+        setRecommendations(data || []);
+      }
+      setLoading(false);
+    }
+
+    fetchRecommendations();
+  }, [supabase]);
+
+  const categories = Array.from(new Set(recommendations.map(r => r.type))) as Category[];
+  const activeItems = recommendations.filter(r => r.type === activeCategory);
 
   const renderStars = (rating: number) => {
     return Array.from({ length: 5 }).map((_, i) => (
@@ -68,16 +103,21 @@ export default function RecommendationsPage() {
 
       {/* Content */}
       <div className="max-w-6xl mx-auto px-6 py-8">
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={activeCategory}
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
-            transition={{ duration: 0.2 }}
-            className="grid gap-6 md:grid-cols-2 lg:grid-cols-3"
-          >
-            {activeItems.map((item: any, index: number) => (
+        {loading ? (
+          <div className="text-center py-12">
+            <p className="text-gray-500 dark:text-gray-400">Loading recommendations...</p>
+          </div>
+        ) : (
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={activeCategory}
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -20 }}
+              transition={{ duration: 0.2 }}
+              className="grid gap-6 md:grid-cols-2 lg:grid-cols-3"
+            >
+              {activeItems.map((item, index: number) => (
               <motion.div
                 key={item.id}
                 initial={{ opacity: 0, y: 20 }}
@@ -90,9 +130,9 @@ export default function RecommendationsPage() {
                   <h3 className="font-medium text-lg text-gray-900 dark:text-white">
                     {item.title}
                   </h3>
-                  {(item.author || item.director || item.developer || item.artist || item.hosts) && (
+                  {item.author_creator && (
                     <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">
-                      {item.author || item.director || item.developer || item.artist || item.hosts}
+                      {item.author_creator}
                     </p>
                   )}
                 </div>
@@ -110,10 +150,10 @@ export default function RecommendationsPage() {
                 </p>
 
                 {/* Review */}
-                {item.review && (
+                {item.review_md && (
                   <div className="mb-4 p-3 bg-gray-50 dark:bg-gray-900 rounded-lg">
                     <p className="text-sm text-gray-700 dark:text-gray-300 italic">
-                      "{item.review}"
+                      "{item.review_md}"
                     </p>
                   </div>
                 )}
@@ -145,24 +185,26 @@ export default function RecommendationsPage() {
                 )}
 
                 {/* Date */}
-                {(item.dateRead || item.dateWatched) && (
+                {item.date_consumed && (
                   <p className="text-xs text-gray-400 dark:text-gray-600 mt-4">
-                    {item.dateRead ? `Read: ${item.dateRead}` : `Watched: ${item.dateWatched}`}
+                    {item.type === 'book' ? 'Read: ' : 
+                     item.type === 'movie' ? 'Watched: ' : 
+                     item.type === 'podcast' ? 'Listened: ' : 
+                     'Tried: '}{item.date_consumed}
                   </p>
                 )}
               </motion.div>
-            ))}
-          </motion.div>
-        </AnimatePresence>
+              ))}
+            </motion.div>
+          </AnimatePresence>
+        )}
       </div>
 
       {/* Add New Recommendation Hint */}
       <div className="max-w-6xl mx-auto px-6 py-12 text-center">
         <p className="text-sm text-gray-500 dark:text-gray-400">
-          To add new recommendations, edit the file at:<br />
-          <code className="bg-gray-100 dark:bg-gray-900 px-2 py-1 rounded text-xs">
-            src/data/recommendations.json
-          </code>
+          Recommendations are loaded from Supabase database.<br />
+          To add new ones, use the SQL editor in your Supabase dashboard.
         </p>
       </div>
     </div>
