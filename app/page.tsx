@@ -66,7 +66,7 @@ export default function HomePage() {
               <p className="mt-4 text-muted">
                 Ingeniero mecánico por el Tec de Monterrey.
               </p>
-              <dl className="mt-10 grid grid-cols-3 gap-3 border-t border-paper/15 pt-6">
+              <dl className="mt-10 grid max-w-sm grid-cols-2 gap-8 border-t border-paper/15 pt-6">
                 <div>
                   <dd className="font-mono text-4xl tracking-tight tabular-nums sm:text-5xl">
                     27
@@ -81,14 +81,6 @@ export default function HomePage() {
                   </dd>
                   <dt className="mt-1 font-mono text-[11px] tracking-[0.16em] text-muted uppercase">
                     Frentes
-                  </dt>
-                </div>
-                <div>
-                  <dd className="font-mono text-4xl tracking-tight tabular-nums sm:text-5xl">
-                    02
-                  </dd>
-                  <dt className="mt-1 font-mono text-[11px] tracking-[0.16em] text-muted uppercase">
-                    Nombres
                   </dt>
                 </div>
               </dl>

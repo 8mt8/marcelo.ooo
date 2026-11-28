@@ -1,7 +1,6 @@
 const ITEMS = [
   "27 años",
   "03 frentes",
-  "02 nombres",
   "Terrenos",
   "Parques",
   "Naves",
