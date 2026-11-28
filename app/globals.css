@@ -1,0 +1,206 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-ink: #10120f;
+  --color-panel: #171a16;
+  --color-paper: #efe8d8;
+  --color-muted: #b7b1a4;
+  --color-copper: #e39a4a;
+  --color-tide: #8fcec4;
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-display: var(--font-instrument), "Iowan Old Style", Palatino, serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--color-ink);
+  color-scheme: dark;
+}
+
+body {
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+
+::selection {
+  background: var(--color-copper);
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-copper);
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: 1rem;
+  z-index: 50;
+  transform: translateY(-160%);
+  background: var(--color-paper);
+  color: var(--color-ink);
+  padding: 0.5rem 0.75rem;
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+.plot {
+  fill: none;
+  stroke: var(--color-paper);
+  stroke-width: 1.45px;
+  vector-effect: non-scaling-stroke;
+  stroke-linejoin: miter;
+  stroke-miterlimit: 2.5;
+}
+
+.plot-copper {
+  stroke: var(--color-copper);
+}
+
+.plot-faint {
+  stroke: rgb(239 232 216 / 0.38);
+}
+
+.draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: draw 1.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.glow {
+  fill: var(--color-copper);
+  stroke: none;
+  opacity: 0.2;
+  animation: glow 6.8s ease-in-out infinite;
+}
+
+.chart-line {
+  fill: none;
+  stroke-width: 2.6px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0;
+  animation: appear 0.9s ease forwards;
+}
+
+.chart-nu {
+  stroke: var(--color-copper);
+  animation-delay: 0.15s;
+}
+
+.chart-meli {
+  stroke: var(--color-tide);
+  animation-delay: 0.35s;
+}
+
+.chart-dot {
+  opacity: 0;
+  animation: appear 0.5s ease forwards;
+}
+
+.chart-dot-nu {
+  fill: var(--color-copper);
+  animation-delay: 2.55s;
+}
+
+.chart-dot-meli {
+  fill: var(--color-tide);
+  animation-delay: 2.85s;
+}
+
+.ticker-track {
+  display: flex;
+  width: max-content;
+  animation: ticker 46s linear infinite;
+}
+
+.ticker:hover .ticker-track,
+.ticker:focus-within .ticker-track {
+  animation-play-state: paused;
+}
+
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes appear {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes glow {
+  0%,
+  100% {
+    opacity: 0.16;
+  }
+  45% {
+    opacity: 0.92;
+  }
+  62% {
+    opacity: 0.38;
+  }
+}
+
+@keyframes ticker {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .draw,
+  .chart-line,
+  .glow,
+  .chart-dot,
+  .ticker-track {
+    animation: none;
+  }
+
+  .draw {
+    stroke-dashoffset: 0;
+  }
+
+  .chart-line {
+    opacity: 1;
+  }
+
+  .glow {
+    opacity: 0.72;
+  }
+
+  .chart-dot {
+    opacity: 1;
+  }
+
+  .ticker {
+    overflow: visible;
+  }
+
+  .ticker-track {
+    width: auto;
+    flex-wrap: wrap;
+    transform: none;
+  }
+
+  .ticker-track > ul + ul {
+    display: none;
+  }
+
+  .ticker-track ul {
+    flex-wrap: wrap;
+  }
+}
