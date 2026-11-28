@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 
 export const alt =
-  "Marcelo Torres. Bienes raíces industriales, performance marketing y software con IA.";
+  "Marcelo Torres. Bienes raíces industriales y software con IA.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 export const dynamic = "force-static";
@@ -38,7 +38,7 @@ export default function OpenGraphImage() {
               maxWidth: 860,
             }}
           >
-            Bienes raíces industriales, performance marketing y software con IA.
+            Bienes raíces industriales y software con IA.
           </div>
         </div>
         <div style={{ display: "flex", alignItems: "flex-end", gap: 14 }}>

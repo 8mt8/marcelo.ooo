@@ -1,10 +1,9 @@
 const ITEMS = [
   "27 años",
-  "03 frentes",
+  "02 frentes",
   "Terrenos",
   "Parques",
   "Naves",
-  "Performance",
   "Software con IA",
   "$NU",
   "$MELI",

@@ -23,7 +23,7 @@ const display = Instrument_Serif({
 });
 
 const description =
-  "Marcelo Torres. Bienes raíces industriales, performance marketing y software con IA. San Pedro Garza García.";
+  "Marcelo Torres. Bienes raíces industriales y software con IA. San Pedro Garza García.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://marcelo.ooo"),
@@ -38,7 +38,6 @@ export const metadata: Metadata = {
   keywords: [
     "Marcelo Torres",
     "Grupo Turme",
-    "Handle",
     "Nevometrics",
     "San Pedro Garza García",
     "Monterrey",
